@@ -130,7 +130,7 @@ const mWeb = getGenerativeModel(ai, { model: MODELO, tools: [{ googleSearch: {} 
 const b64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.onerror = rej; f.readAsDataURL(blob); });
 function error(e) {
   const m = String(e?.message || e);
-  return { code: /429|quota|RESOURCE_EXHAUSTED|rate/i.test(m) ? 'rate_limited' : 'error', message: m };
+  return { code: /\b429\b|quota|RESOURCE_EXHAUSTED|rate limit/i.test(m) ? 'rate_limited' : 'error', message: m };
 }
 async function correr(input, opts = {}) {
   const texto = typeof input === 'string' ? input : input.map(m => m.content).join('\n\n');
