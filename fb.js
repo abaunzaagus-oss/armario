@@ -10,11 +10,17 @@ import {
   collection, doc, setDoc, deleteDoc, onSnapshot
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const MODELO = 'gemini-3.8-flash';
 
 const app = initializeApp(firebaseConfig);
+// App Check: prueba que los pedidos a la IA vienen de esta app (reCAPTCHA, invisible).
+const RECAPTCHA_SITE_KEY = '6LfRm04uAAAAANOOs0CqNFA0QRTymc8UTGahhOe6';
+try {
+  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+} catch (e) { console.error('App Check no se pudo iniciar', e); }
 const auth = getAuth(app);
 let fs;
 try {
